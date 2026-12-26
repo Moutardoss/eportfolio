@@ -11,7 +11,7 @@
 body{margin:0;background:#fff;color:var(--encre);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:112%;font-weight:760;line-height:1.08;margin:0;letter-spacing:-.018em;text-wrap:balance}
 h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;letter-spacing:-.01em}p{margin:0;max-width:64ch}sup{line-height:0;font-size:.7em}a{color:inherit}
-img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--brique);outline-offset:4px}
+section:focus,article:focus,footer:focus{outline:0}img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--brique);outline-offset:4px}
 .in{max-width:1200px;margin:auto;padding:clamp(56px,7.5vw,104px) clamp(18px,4vw,48px)}
 .deux{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,6vw,80px);align-items:start}
 .lignes{list-style:none;margin:0;padding:0}.lignes li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--trait)}
@@ -21,10 +21,46 @@ img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--
 </style></head><body>
 
 <style>
+#ouvrir{position:fixed;z-index:60;top:16px;right:clamp(14px,3vw,36px);display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;font:640 16px/1 Archivo,system-ui,sans-serif;color:var(--encre);background:#fff;border:2px solid var(--encre);cursor:pointer}
+#ouvrir i{position:relative;width:20px;height:12px}#ouvrir i::before,#ouvrir i::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:translate .35s,rotate .35s}
+#ouvrir i::before{top:1px}#ouvrir i::after{bottom:1px}
+[aria-expanded=true]>i::before{translate:0 4px;rotate:45deg}[aria-expanded=true]>i::after{translate:0 -4px;rotate:-45deg}
+/* deux fronts d'onde partent du bouton : l'encre, puis la pêche qui porte le menu */
+.vague{position:fixed;inset:0;z-index:50;clip-path:circle(0 at calc(100% - 80px) 40px);visibility:hidden;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .85s}
+#front{background:var(--encre);transition-delay:.1s,.85s}
+#menu{background:var(--peche);overflow-y:auto;overscroll-behavior:contain}
+.ouvert .vague{clip-path:circle(150vmax at calc(100% - 80px) 40px);visibility:visible;transition-delay:0s,0s}.ouvert #front{transition-delay:0s,0s}.ouvert #menu{transition-delay:.16s,0s}
+.dedans{min-height:100%;max-width:1200px;margin:auto;padding:88px clamp(18px,4vw,48px) 36px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,6vw,80px);align-content:center}
+.dedans ul{list-style:none;margin:0;padding:0}.dedans a{text-decoration:none}
+.grand li{overflow:clip}.grand a{display:block;width:fit-content;max-width:100%;font-size:clamp(29px,min(5.4vw,8.6vh),66px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.22;transition:color .2s,translate .3s}
+.grand a:hover,.grand a:focus-visible{color:var(--brique);translate:12px 0}.grand a:focus-visible,.cote a:focus-visible{outline-offset:-3px}
+.cote{align-self:end;display:grid;gap:26px;font-size:18px}.cote b{font-weight:640}.cote a{display:inline-block;padding:7px 0}.cote a:hover{color:var(--brique);text-decoration:underline;text-underline-offset:5px}
+.grand li>*,.cote>*{transform:translateY(105%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s,color .2s,translate .3s}
+.cote>*{transform:translateY(24px)}
+.ouvert .grand li>*,.ouvert .cote>*{transform:none;opacity:1;transition-delay:calc(.3s + var(--i,7)*.045s),calc(.3s + var(--i,7)*.045s),0s,0s}
+@media (max-width:760px){.dedans{grid-template-columns:minmax(0,1fr);align-content:start}.grand a{font-size:min(8.4vw,6.4vh)}section,article{scroll-margin-top:76px}.cote{align-self:start;gap:14px}.cote ul{display:flex;flex-wrap:wrap;gap:0 20px}}
+@media print{#ouvrir,.vague{display:none}}
+</style>
+<button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
+<div id="front" class="vague"></div>
+<nav id="menu" class="vague" aria-label="Menu principal"><div class="dedans">
+<ul class="grand">
+<li style="--i:0"><a href="#profil">Profil</a></li>
+<li style="--i:1"><a href="#competences">Compétences</a></li>
+<li style="--i:2"><a href="#telecoms">Télécoms et data</a></li>
+<li style="--i:3"><a href="#bologne">Bologne</a></li>
+<li style="--i:4"><a href="#experience">Expérience</a></li>
+<li style="--i:5"><a href="#passions">Passions</a></li>
+<li style="--i:6"><a href="#contact">Contact</a></li>
+</ul>
+<div class="cote">
+<div style="--i:6"><b>Passions</b><ul><li><a href="#jeux">Jeux vidéo</a></li><li><a href="#marathon">Marathon</a></li><li><a href="#natation">Natation</a></li><li><a href="#salle">Salle de sport</a></li></ul></div>
+<div style="--i:8"><b>CV</b><ul><li><a href="cv-simeon-rescoussier-fr.pdf">En français (PDF)</a></li><li><a href="cv-simeon-rescoussier-en.pdf">En anglais (PDF)</a></li></ul></div>
+</div></div></nav>
+
+<style>
 .hero{position:relative;background:var(--cobalt);color:#fff;overflow:hidden}.hero :focus-visible{outline-color:#fff}
-.hero nav{position:relative;z-index:2;max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:0 26px;padding:14px clamp(18px,4vw,48px);font-weight:560;font-size:16px}
-.hero nav a{text-decoration:none;padding:10px 0}.hero nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.tete{position:relative;z-index:2;max-width:1200px;margin:auto;padding:clamp(48px,8vw,120px) clamp(18px,4vw,48px) clamp(48px,7vw,96px)}
+.tete{position:relative;z-index:2;max-width:1200px;margin:auto;padding:clamp(104px,12vw,176px) clamp(18px,4vw,48px) clamp(48px,7vw,96px)}
 h1{font-size:clamp(38px,5.4vw,76px);font-weight:800}
 .tete>p{margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:31em;width:min(100%,50vw)}
 .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.bt a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:620;text-decoration:none;border:2px solid #fff}
@@ -37,7 +73,6 @@ h1{font-size:clamp(38px,5.4vw,76px);font-weight:800}
 @media (prefers-reduced-motion:reduce){.onde{opacity:.35;scale:.4}.onde:nth-child(2){scale:.62;opacity:.24}.onde:nth-child(3){scale:.86;opacity:.14}}
 </style>
 <header class="hero">
-<nav aria-label="Sections"><a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#telecoms">Télécoms et data</a><a href="#bologne">Bologne</a><a href="#experience">Expérience</a><a href="#passions">Passions</a><a href="#contact">Contact</a></nav>
 <div class="tete"><h1>Siméon<br>Rescoussier</h1><p>Élève ingénieur en télécommunications à l’ENSEEIHT, à Toulouse. Je m’oriente vers la data science.</p>
 <div class="bt"><a href="cv-simeon-rescoussier-fr.pdf">Voir le CV</a><a href="#contact">Me contacter</a></div></div>
 <div class="dish"><i class="onde"></i><i class="onde"></i><i class="onde"></i><img src="img/antenne.webp" alt="Grande antenne parabolique"></div>
@@ -109,18 +144,17 @@ h1{font-size:clamp(38px,5.4vw,76px);font-weight:800}
 #marathon::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M-1 62L101 43M-1 73L101 53M-1 85L101 64M-1 98L101 76M-1 112L101 89M-1 127L101 103' fill='none' stroke='%23fff' stroke-opacity='.72' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 #marathon h2{font-size:clamp(52px,12.5vw,190px);line-height:.95}#marathon p{position:relative;font-size:19px}
 #marathon img{position:absolute;right:4%;bottom:7%;width:min(56%,760px);rotate:-7deg}
-.pass h3{font-size:clamp(22px,2vw,27px)}#natation{grid-column:span 4;background:#a9c3f8}#natation img{position:absolute;right:7%;bottom:8%;width:min(64%,290px);rotate:-6deg}
-#salle{grid-column:span 4;background:#e8edf9}#salle img{position:absolute;right:7%;bottom:8%;width:min(60%,270px)}#voyages{grid-column:span 4;background:var(--peche)}#voyages img{position:absolute;right:7%;bottom:8%;width:min(66%,300px)}
+.pass h3{font-size:clamp(22px,2vw,27px)}#natation{grid-column:span 7;background:#a9c3f8}#natation img{position:absolute;right:7%;bottom:8%;width:min(58%,360px);rotate:-6deg}
+#salle{grid-column:span 5;background:#e8edf9}#salle img{position:absolute;right:7%;bottom:8%;width:min(60%,310px)}
 #jeux{grid-column:1/-1;background:#cddcfb;min-height:680px}#jeux p{max-width:52ch;font-size:19px}#jeux .trait{font-weight:700}#blocs{position:absolute;inset:auto 0 0;width:100%;height:44%}
 #jeux img{position:absolute;right:7%;bottom:9%;width:min(42%,470px);rotate:-8deg}#jeux>div{position:relative}
-@media (max-width:760px){#natation,#salle,#voyages{grid-column:1/-1;min-height:350px}#jeux{min-height:820px}#marathon{min-height:480px}#marathon img{width:86%}#jeux img{width:62%}}
+@media (max-width:760px){#natation,#salle{grid-column:1/-1;min-height:350px}#jeux{min-height:820px}#marathon{min-height:480px}#marathon img{width:86%}#jeux img{width:62%}}
 </style>
 <section id="passions" class="pass" aria-label="Passions">
 <article id="jeux"><svg id="blocs" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg><div><h2>Minecraft et Fortnite, en compétition</h2><p>Minecraft en compétition, Fortnite en petites cups. Vu de loin, ça ressemble à du temps libre. Vu de près, c’est de l’entraînement&nbsp;: répéter une séquence jusqu’à ce qu’elle soit propre, garder la tête froide quand tout s’accélère, revoir ses erreurs pour ne pas les refaire.</p><p class="trait">Perfectionniste, donc. Mes parties perdues peuvent en témoigner.</p></div><img src="img/manette.webp" alt="Manette de jeu blanche et noire"></article>
 <article id="marathon"><h2>42,195 km</h2><p>Marathon de Toulouse, 2026. Des semaines de préparation, puis trois jours à descendre les escaliers en marche arrière.</p><img src="img/chaussure.webp" alt="Chaussure de course"></article>
 <article id="natation"><h3>Natation</h3><p>Le même goût de l’effort long, avec l’avantage que personne ne vous voit transpirer.</p><img src="img/masque.webp" alt="Masque de plongée"></article>
 <article id="salle"><h3>Salle de sport</h3><p>Pour équilibrer la course et la natation. Et pour monter ses packs d’eau en un seul voyage.</p><img src="img/halteres.webp" alt="Haltère noir et doré"></article>
-<article id="voyages"><h3>Voyages</h3><p>Plusieurs pays d’Europe et le Canada. L’Italie sera la prochaine étape, pour plus longtemps cette fois.</p><img src="img/village.webp" alt="Village italien"></article>
 </section>
 
 <style>#contact{background:var(--encre);color:#fff}#contact :focus-visible{outline-color:var(--peche)}#contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px 40px;margin:32px 0 0}dt{font-weight:620}dd{margin:6px 0 0}dd a{display:inline-block;padding:4px 0}.cred{margin-top:56px;font-size:14px;color:#b7c4e6;max-width:90ch}</style>
@@ -145,6 +179,15 @@ const draw=()=>{const sig=+$('bruit').value,oct=[...new TextEncoder().encode($('
  $('lu').textContent=oct.length?new TextDecoder().decode(new Uint8Array(recu)).replace(/[\u0000-\u001f\u007f\ufffd]/g,'?'):'(rien à émettre)';
  $('err').textContent=oct.length?`(${faux} erreur${faux>1?'s':''} sur ${oct.length*8} bits)`:''};
 $('msg').addEventListener('input',draw);$('bruit').addEventListener('input',draw);draw();
+// menu plein écran
+const R=document.documentElement,bo=$('ouvrir'),me=$('menu');
+const menu=o=>{const sb=innerWidth-R.clientWidth;R.classList.toggle('ouvert',o);bo.setAttribute('aria-expanded',o);bo.firstElementChild.textContent=o?'Fermer':'Menu';
+ R.style.overflow=o?'hidden':'';document.body.style.paddingRight=o&&sb?sb+'px':'';
+ for(const e of document.body.children)if(e!==bo&&e!==me&&e.id!=='front'&&e.tagName!=='STYLE'&&e.tagName!=='SCRIPT')e.inert=o;if(o)me.scrollTop=0};
+menu(false);bo.addEventListener('click',()=>menu(!R.classList.contains('ouvert')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&R.classList.contains('ouvert')){menu(false);bo.focus()}});
+// la page se place sous l'onde, puis l'onde se retire sur la bonne rubrique
+me.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const c=$(a.hash.slice(1));menu(false);c.scrollIntoView({behavior:'instant'});c.tabIndex=-1;c.focus({preventScroll:true});try{history.replaceState(null,'',a.hash)}catch(_){}});
 const b=$('blocs'),W=32,H=9,h=[5,5,6,6,7,7,6,5,5,4,4,3,3,3,4,4,3,3,2,2,3,3,4,4,5,5,4,4,5,6,6,5];
 b.setAttribute('viewBox',`0 0 ${W} ${H}`);
 h.forEach((n,x)=>{for(let y=0;y<n;y++){const top=y===n-1,k=(x*7+y*13)%3,c=top?['#4fa37a','#45966e','#5aae85'][k]:y>n-4?['#a5583a','#984e32','#b06344'][k]:['#5f6f9c','#55648f','#6a7aa8'][k];
