@@ -1,226 +1,145 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siméon Rescoussier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
-  /* Mise en page : colonne unique centrée, en-tête sobre, sections séparées par un filet fin. */
-  :root {
-    --bg: #f6f8fa;
-    --surface: #ffffff;
-    --fg: #17202b;
-    --muted: #5b6776;
-    --line: #dde3ea;
-    --accent: #1f5fbf;
-    --accent-soft: #e6eefb;
-    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f151c;
-      --surface: #161e28;
-      --fg: #e8edf3;
-      --muted: #9aa6b4;
-      --line: #263140;
-      --accent: #6ea2f0;
-      --accent-soft: #1a2a42;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f151c;
-    --surface: #161e28;
-    --fg: #e8edf3;
-    --muted: #9aa6b4;
-    --line: #263140;
-    --accent: #6ea2f0;
-    --accent-soft: #1a2a42;
-    color-scheme: dark;
-  }
+/* Cobalt dominant, encre pour le texte, brique et pêche en accents chauds, glace pour respirer */
+:root{color-scheme:light;--cobalt:#2152d1;--encre:#0b1738;--nuit:#101f4d;--brique:#cc4422;--peche:#ffc7a3;--glace:#cddcfb;--blanc:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--cobalt)}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:820;line-height:1.04;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:clamp(22px,2.4vw,30px)}p{margin:0;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:4px}
+.in{max-width:1240px;margin:auto;padding:clamp(64px,9vw,120px) clamp(18px,4vw,48px)}
+.todo{background:#ffe98a;color:#04222f;padding:.05em .35em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.65;
-    padding-block: 0 48px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-  nav {
-    display: flex; flex-wrap: wrap; gap: 8px 24px;
-    padding-block: 20px;
-    font-size: 14px; font-weight: 500;
-  }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--accent); }
-
-  header { padding-block: 56px 48px; border-bottom: 1px solid var(--line); }
-  .eyebrow {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
-  }
-  h1 {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(2.4rem, 8vw, 3.8rem); line-height: 1.05;
-    letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance;
-  }
-  .lead { font-size: 1.125rem; color: var(--muted); max-width: 56ch; margin: 0 0 28px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-block; padding: 10px 18px; border-radius: 6px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    border: 1px solid var(--accent);
-  }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.ghost { color: var(--accent); background: transparent; }
-
-  section { padding-block: 48px; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: 0; }
-  h2 {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: 1.6rem; letter-spacing: -0.01em; margin: 0 0 24px;
-  }
-  p { margin: 0 0 16px; max-width: 65ch; }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .tags li {
-    background: var(--accent-soft); color: var(--accent);
-    padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 500;
-  }
-  .skills { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .skills h3 { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
-
-  .projects { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .project {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 8px; padding: 20px; min-width: 0;
-  }
-  .project h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 6px; }
-  .project p { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
-  .project .tags li { font-size: 12px; padding: 2px 10px; }
-
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-  .timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
-  .timeline time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
-  .timeline strong { display: block; font-weight: 600; }
-  .timeline span { color: var(--muted); font-size: 15px; }
-  @media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
-
-  .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .contact-list b { display: inline-block; min-width: 96px; color: var(--muted); font-weight: 500; }
-  .contact-list span, .contact-list a { overflow-wrap: anywhere; }
-
-  footer { padding-top: 24px; color: var(--muted); font-size: 14px; }
+<style>
+.hero{color:#fff;position:relative;background:var(--cobalt);overflow:hidden;height:max(640px,min(100svh,56vw));max-height:920px}
+.hero :focus-visible{outline-color:#fff}.hero nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:2px 24px;padding:14px clamp(18px,4vw,48px);font-weight:600;font-size:16px}
+.hero nav a{text-decoration:none;padding:10px 0}.hero nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.titre{position:relative;z-index:3;padding:clamp(20px,4.5vw,64px) clamp(18px,4vw,48px) 0;width:56%}
+h1{font-size:clamp(40px,5.7vw,92px)}
+.titre p{margin-top:20px;font-size:clamp(17px,1.5vw,21px);max-width:34ch;font-weight:500}
+.scene{position:absolute;inset:0}
+.dish{position:absolute;right:2%;bottom:-2%;width:min(43%,calc(92% * .9));max-width:760px;aspect-ratio:942/1081}
+.dish img{position:relative;height:100%;object-fit:contain}
+.onde{position:absolute;left:38%;top:32%;width:320%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:clamp(8px,1.1vw,18px) solid #fff;opacity:0;animation:onde 9s linear infinite}
+@keyframes onde{0%{scale:.12;opacity:.75}100%{scale:1;opacity:0}}
+.onde:nth-child(2){animation-delay:-3s}.onde:nth-child(3){animation-delay:-6s}
+.obj{position:absolute;z-index:2;text-decoration:none;font-weight:650;font-size:15px;line-height:1.2;text-align:center;transition:translate .25s}
+.obj:hover{translate:0 -8px}.obj span{display:block;margin-top:8px}
+.o1{left:3.5%;bottom:5%;width:21%}.o2{left:29%;bottom:5%;width:12.5%}.o3{left:43.5%;bottom:5%;width:13%}.o4{left:48%;top:10%;width:14%}.o4 img{rotate:-10deg}.o5{right:2.5%;top:5%;width:11%}
+@media (max-width:760px){.hero{height:auto;max-height:none}.titre{width:auto}.scene{position:relative;height:128vw;margin-top:12px}
+.dish{width:74%;right:-6%;bottom:-8px}.o1{left:4%;bottom:4%;width:38%}.o2{left:3%;top:34%;width:25%}.o3{left:3%;top:57%;width:27%}.o4{left:5%;top:3%;width:29%}.o5{right:6%;top:0;width:25%}.obj{font-size:14px}
+.onde{border-width:7px}}
+@media (prefers-reduced-motion:reduce){.onde{opacity:.4;scale:.4}.onde:nth-child(2){scale:.65;opacity:.28}.onde:nth-child(3){scale:.9;opacity:.16}}
 </style>
+<header class="hero">
+<nav aria-label="Sections"><a href="#profil">Profil</a><a href="#passions">Passions</a><a href="#telecoms">Télécoms</a><a href="#italie">Italie</a><a href="#engagement">Engagement</a><a href="#contact">Contact</a></nav>
+<div class="titre"><h1>Siméon Rescoussier</h1><p>Étudiant en télécoms à l’N7, à Toulouse. Fan de maths, marathonien, et redoutable avec une pioche en diamant.</p></div>
+<div class="scene">
+<div class="dish"><i class="onde"></i><i class="onde"></i><i class="onde"></i><img src="img/antenne.webp" alt="Grande antenne parabolique"></div>
+<a class="obj o1" href="#marathon"><img src="img/chaussure.webp" alt=""><span>Marathon</span></a>
+<a class="obj o2" href="#natation"><img src="img/masque.webp" alt=""><span>Natation</span></a>
+<a class="obj o3" href="#italie"><img src="img/village.webp" alt=""><span>Italie</span></a>
+<a class="obj o4" href="#jeux"><img src="img/manette.webp" alt=""><span>Jeux vidéo</span></a>
+<a class="obj o5" href="#salle"><img src="img/halteres.webp" alt=""><span>Muscu</span></a>
+</div></header>
 
-</head>
-<body>
-<div class="wrap">
-  <nav aria-label="Navigation principale">
-    <a href="#apropos">À propos</a>
-    <a href="#competences">Compétences</a>
-    <a href="#projets">Projets</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<style>
+.profil{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
+.photo{aspect-ratio:4/5;background:var(--peche);display:grid;place-items:end start;padding:18px;font-weight:600}
+.profil h2+p{margin-top:22px;font-size:19px}
+.etapes{list-style:none;margin:44px 0 0;padding:0}
+.etapes li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:2px solid var(--encre)}
+.etapes b{font-weight:650}.etapes h3{font-size:21px}.etapes p{margin-top:6px}
+@media (max-width:760px){.profil{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;width:100%}.etapes li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="profil"><div class="in profil">
+<div class="photo"><span class="todo">Photo de Siméon</span></div>
+<div><h2>Les maths d’abord</h2>
+<p>J’adore les maths&nbsp;: un problème bien posé, une démonstration qui tient debout, et le plaisir discret de poser le stylo à la fin. Cette exigence déborde sur tout le reste, y compris sur des terrains où personne ne met de note.</p>
+<ol class="etapes">
+<li><b>Avant l’N7</b><div><h3>Classe préparatoire à Orléans</h3><p><span class="todo">Lycée et filière à confirmer</span></p></div></li>
+<li><b>Aujourd’hui</b><div><h3>ENSEEIHT, Toulouse</h3><p>Sciences du Numérique, en télécoms.</p></div></li>
+<li><b>Semestre prochain</b><div><h3>Italie</h3><p>Le semestre à l’étranger, dans une fac de maths.</p></div></li>
+</ol></div></div></section>
 
-  <header>
-    <p class="eyebrow">Portfolio</p>
-    <h1>Siméon Rescoussier</h1>
-    <p class="lead">[Votre statut, par exemple : étudiant en informatique] à la recherche d'un stage ou d'une alternance. Voici mes projets et mon parcours.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projets">Voir mes projets</a>
-      <a class="btn ghost" href="#contact">Me contacter</a>
-    </div>
-  </header>
+<style>
+.pass{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pass article{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) clamp(18px,4vw,48px);min-height:440px}
+.pass p{margin-top:12px;max-width:38ch}
+#marathon{grid-column:1/-1;background:var(--brique);color:#fff;min-height:min(620px,62vw)}
+#marathon::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M-1 62L101 43M-1 73L101 53M-1 85L101 64M-1 98L101 76M-1 112L101 89M-1 127L101 103' fill='none' stroke='%23fff' stroke-opacity='.72' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+#marathon h2{font-size:clamp(52px,12.5vw,190px);line-height:.95}#marathon p{position:relative;font-size:19px}
+#marathon img{position:absolute;right:4%;bottom:7%;width:min(56%,760px);rotate:-7deg}
+#natation{grid-column:span 7;background:#a9c3f8}#natation img{position:absolute;right:6%;bottom:8%;width:min(52%,400px);rotate:-6deg}
+#salle{grid-column:span 5;background:#e8edf9}#salle img{position:absolute;right:6%;bottom:7%;width:min(62%,320px)}
+#jeux{grid-column:1/-1;background:var(--glace);min-height:680px}#jeux p{max-width:52ch;font-size:19px}#jeux .trait{font-weight:700}#blocs{position:absolute;inset:auto 0 0;width:100%;height:44%}
+#jeux img{position:absolute;right:7%;bottom:9%;width:min(42%,470px);rotate:-8deg}#jeux>div{position:relative}
+@media (max-width:760px){#natation,#salle{grid-column:1/-1;min-height:380px}#jeux{min-height:820px}#marathon{min-height:480px}#marathon img{width:86%}#jeux img{width:62%}}
+</style>
+<section id="passions" class="pass" aria-label="Passions">
+<article id="jeux"><svg id="blocs" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"></svg><div><h2>Minecraft et Fortnite, en compétition</h2><p>Minecraft en compétition, Fortnite en petites cups. Vu de loin, ça ressemble à du temps libre. Vu de près, c’est de l’entraînement&nbsp;: répéter une séquence jusqu’à ce qu’elle soit propre, garder la tête froide quand tout s’accélère, revoir ses erreurs pour ne pas les refaire.</p><p class="trait">Perfectionniste, donc. Mes parties perdues peuvent en témoigner.</p></div><img src="img/manette.webp" alt="Manette de jeu blanche et noire"></article>
+<article id="marathon"><h2>42,195 km</h2><p>Marathon de Toulouse, 2026. Des semaines de préparation, puis trois jours à descendre les escaliers en marche arrière.</p><img src="img/chaussure.webp" alt="Chaussure de course"></article>
+<article id="natation"><h3>Natation</h3><p>Le même goût de l’effort long, avec l’avantage que personne ne vous voit transpirer.</p><img src="img/masque.webp" alt="Masque de plongée"></article>
+<article id="salle"><h3>Salle de sport</h3><p>Pour équilibrer la course et la natation. Et pour monter ses packs d’eau en un seul voyage.</p><img src="img/halteres.webp" alt="Haltère noir et doré"></article>
+</section>
 
-  <section id="apropos">
-    <h2>À propos</h2>
-    <p>Je m'appelle Siméon et je suis [formation ou métier] à [ville ou établissement]. Je m'intéresse à [domaine 1] et à [domaine 2].</p>
-    <p>Je cherche [stage, alternance, premier emploi] à partir de [date]. J'aime les projets concrets où l'on apprend en faisant.</p>
-  </section>
+<style>
+#telecoms{background:var(--nuit);color:#fff}#telecoms :focus-visible{outline-color:var(--peche)}
+.haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px);align-items:end}
+.demo{margin-top:44px}.demo label{display:block;font-weight:600;margin-bottom:8px}
+.demo input{font:820 clamp(24px,3.4vw,40px)/1.1 Archivo,sans-serif;font-stretch:118%;width:100%;max-width:560px;color:#fff;background:none;border:0;border-bottom:3px solid var(--peche);padding:8px 0;border-radius:0}
+#onde{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,46%),1fr));gap:22px 0;margin-top:28px}#onde svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.haut{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="telecoms"><div class="in">
+<div class="haut"><h2>Les télécoms</h2><p>Faire voyager une information sans la perdre en route. Sous le capot, ce sont surtout des maths, ce qui explique bien des choses. Tapez un mot, voici ce que l’antenne enverrait.</p></div>
+<div class="demo"><label for="msg">Message à émettre</label><input id="msg" maxlength="12" value="Ciao" autocomplete="off" spellcheck="false">
+<div id="onde" role="img" aria-label="Signal correspondant au message, lettre par lettre"></div></div>
+</div></section>
 
-  <section id="competences">
-    <h2>Compétences</h2>
-    <div class="skills">
-      <div>
-        <h3>Techniques</h3>
-        <ul class="tags"><li>Compétence 1</li><li>Compétence 2</li><li>Compétence 3</li></ul>
-      </div>
-      <div>
-        <h3>Outils</h3>
-        <ul class="tags"><li>Outil 1</li><li>Outil 2</li><li>Outil 3</li></ul>
-      </div>
-      <div>
-        <h3>Langues</h3>
-        <ul class="tags"><li>Français, langue maternelle</li><li>Anglais, [niveau]</li></ul>
-      </div>
-    </div>
-  </section>
+<style>
+#italie{position:relative;background:var(--peche);overflow:hidden}
+/* le ciel de la photo est détouré&nbsp;: le texte se lit au-dessus de l'horizon */
+#italie img{position:absolute;left:0;bottom:0;width:100%}
+.ital{position:relative;z-index:1;margin-left:55%;padding:clamp(56px,7vw,100px) clamp(18px,4vw,48px) calc(22.2vw + 48px) 0;max-width:640px}
+.ital p{margin-top:18px}
+@media (max-width:900px){.ital{margin:0;padding:64px 18px 78vw;max-width:640px}#italie img{width:170%;max-width:none}}
+</style>
+<section id="italie"><div class="ital"><h2>Un semestre en Italie</h2>
+<p>Au prochain semestre, direction une faculté de mathématiques italienne, dans le cadre de la mobilité internationale de l’N7. <span class="todo">Ville et université à ajouter</span></p>
+<p>Pourquoi l’Italie&nbsp;? C’est le pays de Fibonacci, de Cardan et de Lagrange&nbsp;: question maths, la maison a des références. J’y pars pour reprendre à la racine les outils des télécoms, probabilités, algèbre et analyse, et pour les travailler dans une autre langue, avec d’autres méthodes et d’autres habitudes.</p>
+<p>Les Cinque Terre n’ont évidemment joué aucun rôle dans cette décision.</p></div>
+<img src="img/manarola.webp" alt="Village coloré de Manarola, dans les Cinque Terre, au-dessus de la mer"></section>
 
-  <section id="projets">
-    <h2>Projets</h2>
-    <div class="projects">
-      <article class="project">
-        <h3>Titre du projet 1</h3>
-        <p>En deux phrases : le but du projet, ce que vous avez fait et le résultat obtenu.</p>
-        <ul class="tags"><li>Techno A</li><li>Techno B</li></ul>
-      </article>
-      <article class="project">
-        <h3>Titre du projet 2</h3>
-        <p>En deux phrases : le contexte (cours, projet personnel, association) et votre rôle.</p>
-        <ul class="tags"><li>Techno C</li><li>Techno D</li></ul>
-      </article>
-      <article class="project">
-        <h3>Titre du projet 3</h3>
-        <p>En deux phrases : le problème de départ et la solution que vous avez construite.</p>
-        <ul class="tags"><li>Techno E</li></ul>
-      </article>
-    </div>
-  </section>
+<style>.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px)}.eng p+p{margin-top:16px}@media (max-width:760px){.eng{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="engagement"><div class="in eng"><h2>Engagement civique&nbsp;: passer côté bénévoles</h2><div>
+<p>Sur un marathon, les bénévoles du ravitaillement font une bonne partie du travail, sourire compris. L’idée est de passer de leur côté de la table, sur une course solidaire, pour distribuer à mon tour gobelets et encouragements. <span class="todo">À valider par Siméon</span></p></div></div></section>
 
-  <section id="parcours">
-    <h2>Parcours</h2>
-    <ul class="timeline">
-      <li>
-        <time>[Année – Année]</time>
-        <div><strong>[Formation ou diplôme en cours]</strong><span>[Établissement, ville]</span></div>
-      </li>
-      <li>
-        <time>[Année]</time>
-        <div><strong>[Stage ou emploi]</strong><span>[Entreprise, missions principales]</span></div>
-      </li>
-      <li>
-        <time>[Année]</time>
-        <div><strong>[Baccalauréat ou diplôme précédent]</strong><span>[Lycée, spécialités]</span></div>
-      </li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Une question, une proposition ? Écrivez-moi.</p>
-    <ul class="contact-list">
-      <li><b>E-mail</b><span>[prenom.nom@exemple.fr]</span></li>
-      <li><b>LinkedIn</b><span>[lien vers votre profil]</span></li>
-      <li><b>GitHub</b><span>[lien vers votre profil]</span></li>
-    </ul>
-  </section>
-
-  <footer>© 2026 Siméon Rescoussier</footer>
-</div>
-</body>
-</html>
+<style>#contact{background:var(--encre);color:#fff}#contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px 40px;margin:36px 0 0}dt{font-weight:650}dd{margin:6px 0 0}.cred{margin-top:64px;font-size:14px;color:#b7c4e6;max-width:90ch}</style>
+<footer id="contact"><div class="in"><h2>Me contacter</h2>
+<dl><div><dt>E-mail</dt><dd><span class="todo">adresse à ajouter</span></dd></div><div><dt>LinkedIn</dt><dd><span class="todo">lien à ajouter</span></dd></div><div><dt>CV</dt><dd><span class="todo">PDF à ajouter</span></dd></div></dl>
+<p class="cred">Images sans restriction de droits connue, issues de <a href="https://commons.wikimedia.org">Wikimedia Commons</a> et détourées&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Fuchsstadt.jpg">antenne</a>, <a href="https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg">chaussure</a>, <a href="https://commons.wikimedia.org/wiki/File:Pool_Goggles_(Unsplash).jpg">masque</a>, <a href="https://commons.wikimedia.org/wiki/File:Manarola,_Italy_(Unsplash_DNE9iZ1Kqzk).jpg">Manarola</a>, <a href="https://commons.wikimedia.org/wiki/File:DualSense_Edge_Controller.jpg">manette</a>, <a href="https://commons.wikimedia.org/wiki/File:Gym-dynamic-premium.png">haltère</a>.</p>
+</div></footer>
+<script>{
+const zone=document.getElementById('onde'),msg=document.getElementById('msg'),L=30;
+const el=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+// une tuile par octet : le signal passe à la ligne au lieu de déborder
+const tuile=(nom,v)=>{const g=el('svg',{viewBox:'0 0 240 166'});let d='';
+ g.append(el('path',{d:'M.5 4V162',stroke:'#ffffff40'}),el('text',{x:8,y:22,fill:'#ffc7a3','font-size':20,'font-weight':750},nom));
+ [...v.toString(2).padStart(8,'0')].forEach((b,j)=>{const x=j*L,s=b==='1'?1:-1;g.append(el('text',{x:x+L/2,y:50,fill:'#fff','font-size':17,'text-anchor':'middle'},b));
+  for(let i=0;i<=20;i++)d+=(d?'L':'M')+(x+L*i/20).toFixed(1)+' '+(112-s*42*Math.sin(2*Math.PI*i/20)).toFixed(1)});
+ g.append(el('path',{d,fill:'none',stroke:'#86a9ff','stroke-width':4,'stroke-linejoin':'round'}));return g};
+const draw=()=>{const enc=new TextEncoder();zone.replaceChildren(...[...(msg.value||' ')].flatMap(c=>[...enc.encode(c)].map((v,i)=>tuile(i?'':c===' '?'espace':c,v))))};
+msg.addEventListener('input',draw);draw();
+const b=document.getElementById('blocs'),W=32,H=9,h=[5,5,6,6,7,7,6,5,5,4,4,3,3,3,4,4,3,3,2,2,3,3,4,4,5,5,4,4,5,6,6,5];
+b.setAttribute('viewBox',`0 0 ${W} ${H}`);
+h.forEach((n,x)=>{for(let y=0;y<n;y++){const top=y===n-1,k=(x*7+y*13)%3,c=top?['#4fa37a','#45966e','#5aae85'][k]:y>n-4?['#a5583a','#984e32','#b06344'][k]:['#5f6f9c','#55648f','#6a7aa8'][k];
+ b.append(el('rect',{x,y:H-1-y,width:1.01,height:1.01,fill:c}));if(top)b.append(el('rect',{x,y:H-1-y,width:1.01,height:.22,fill:'#7cc9a2'}))}});
+}</script></body></html>
