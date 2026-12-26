@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siméon Rescoussier</title>
+<meta name="description" content="Eportfolio de Siméon Rescoussier, étudiant en télécommunications à l’ENSEEIHT, à Toulouse.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* Cobalt dominant, encre pour le texte, brique et pêche en accents chauds, glace pour respirer */
@@ -9,10 +10,9 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--cobalt)}
 body{margin:0;background:var(--blanc);color:var(--encre);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:118%;font-weight:820;line-height:1.04;margin:0;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:clamp(22px,2.4vw,30px)}p{margin:0;max-width:62ch}a{color:inherit}
+h2{font-size:clamp(30px,4.4vw,52px)}h3{font-size:clamp(22px,2.4vw,30px)}p{margin:0;max-width:62ch}sup{line-height:0;font-size:.7em}a{color:inherit}
 :focus-visible{outline:3px solid var(--encre);outline-offset:4px}
 .in{max-width:1240px;margin:auto;padding:clamp(64px,9vw,120px) clamp(18px,4vw,48px)}
-.todo{background:#ffe98a;color:#04222f;padding:.05em .35em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 img{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -52,7 +52,7 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 
 <style>
 .profil{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
-.photo{aspect-ratio:4/5;background:var(--peche);display:grid;place-items:end start;padding:18px;font-weight:600}
+.photo{aspect-ratio:4/5;background:var(--peche);display:flex;align-items:flex-end;overflow:hidden}
 .profil h2+p{margin-top:22px;font-size:19px}
 .etapes{list-style:none;margin:44px 0 0;padding:0}
 .etapes li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:2px solid var(--encre)}
@@ -60,13 +60,13 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 @media (max-width:760px){.profil{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;width:100%}.etapes li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="profil"><div class="in profil">
-<div class="photo"><span class="todo">Photo de Siméon</span></div>
+<div class="photo"><img src="simeon.webp" alt="Portrait de Siméon Rescoussier"></div>
 <div><h2>Les maths d’abord</h2>
 <p>J’adore les maths&nbsp;: un problème bien posé, une démonstration qui tient debout, et le plaisir discret de poser le stylo à la fin. Cette exigence déborde sur tout le reste, y compris sur des terrains où personne ne met de note.</p>
 <ol class="etapes">
-<li><b>Avant l’N7</b><div><h3>Classe préparatoire à Orléans</h3><p><span class="todo">Lycée et filière à confirmer</span></p></div></li>
+<li><b>Avant l’N7</b><div><h3>Classe préparatoire à Orléans</h3><p>Lycée Pothier.</p></div></li>
 <li><b>Aujourd’hui</b><div><h3>ENSEEIHT, Toulouse</h3><p>Sciences du Numérique, en télécoms.</p></div></li>
-<li><b>Semestre prochain</b><div><h3>Italie</h3><p>Le semestre à l’étranger, dans une fac de maths.</p></div></li>
+<li><b>Semestre prochain</b><div><h3>Université de Bologne</h3><p>Le semestre à l’étranger, côté maths.</p></div></li>
 </ol></div></div></section>
 
 <style>
@@ -113,18 +113,18 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 @media (max-width:900px){.ital{margin:0;padding:64px 18px 78vw;max-width:640px}#italie img{width:170%;max-width:none}}
 </style>
 <section id="italie"><div class="ital"><h2>Un semestre en Italie</h2>
-<p>Au prochain semestre, direction une faculté de mathématiques italienne, dans le cadre de la mobilité internationale de l’N7. <span class="todo">Ville et université à ajouter</span></p>
-<p>Pourquoi l’Italie&nbsp;? C’est le pays de Fibonacci, de Cardan et de Lagrange&nbsp;: question maths, la maison a des références. J’y pars pour reprendre à la racine les outils des télécoms, probabilités, algèbre et analyse, et pour les travailler dans une autre langue, avec d’autres méthodes et d’autres habitudes.</p>
-<p>Les Cinque Terre n’ont évidemment joué aucun rôle dans cette décision.</p></div>
+<p>Au prochain semestre, direction Bologne et l’Alma Mater Studiorum, la plus ancienne université d’Europe, dans le cadre de la mobilité internationale de l’N7.</p>
+<p>Pourquoi Bologne&nbsp;? Parce que les maths y sont chez elles. Au XVI<sup>e</sup> siècle, Scipione del Ferro y résout l’équation du troisième degré, et Rafael Bombelli, enfant de la ville, pose les règles de calcul des nombres complexes. Les télécoms s’en servent tous les jours. J’y pars pour reprendre ces outils à la racine, dans une autre langue et avec d’autres méthodes.</p>
+<p>Les Cinque Terre, à quelques heures de train, n’ont évidemment joué aucun rôle dans cette décision.</p></div>
 <img src="img/manarola.webp" alt="Village coloré de Manarola, dans les Cinque Terre, au-dessus de la mer"></section>
 
 <style>.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px)}.eng p+p{margin-top:16px}@media (max-width:760px){.eng{grid-template-columns:minmax(0,1fr)}}</style>
 <section id="engagement"><div class="in eng"><h2>Engagement civique&nbsp;: passer côté bénévoles</h2><div>
-<p>Sur un marathon, les bénévoles du ravitaillement font une bonne partie du travail, sourire compris. L’idée est de passer de leur côté de la table, sur une course solidaire, pour distribuer à mon tour gobelets et encouragements. <span class="todo">À valider par Siméon</span></p></div></div></section>
+<p>Sur un marathon, les bénévoles du ravitaillement font une bonne partie du travail, sourire compris. L’idée est de passer de leur côté de la table, sur une course solidaire, pour distribuer à mon tour gobelets et encouragements.</p></div></div></section>
 
 <style>#contact{background:var(--encre);color:#fff}#contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px 40px;margin:36px 0 0}dt{font-weight:650}dd{margin:6px 0 0}.cred{margin-top:64px;font-size:14px;color:#b7c4e6;max-width:90ch}</style>
 <footer id="contact"><div class="in"><h2>Me contacter</h2>
-<dl><div><dt>E-mail</dt><dd><span class="todo">adresse à ajouter</span></dd></div><div><dt>LinkedIn</dt><dd><span class="todo">lien à ajouter</span></dd></div><div><dt>CV</dt><dd><span class="todo">PDF à ajouter</span></dd></div></dl>
+<dl><div><dt>E-mail</dt><dd><a href="mailto:simeon.rescoussier@yahoo.com">simeon.rescoussier@yahoo.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://fr.linkedin.com/in/sim%C3%A9on-rescoussier-3710a3387">Siméon Rescoussier</a></dd></div></dl>
 <p class="cred">Images sans restriction de droits connue, issues de <a href="https://commons.wikimedia.org">Wikimedia Commons</a> et détourées&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Fuchsstadt.jpg">antenne</a>, <a href="https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg">chaussure</a>, <a href="https://commons.wikimedia.org/wiki/File:Pool_Goggles_(Unsplash).jpg">masque</a>, <a href="https://commons.wikimedia.org/wiki/File:Manarola,_Italy_(Unsplash_DNE9iZ1Kqzk).jpg">Manarola</a>, <a href="https://commons.wikimedia.org/wiki/File:DualSense_Edge_Controller.jpg">manette</a>, <a href="https://commons.wikimedia.org/wiki/File:Gym-dynamic-premium.png">haltère</a>.</p>
 </div></footer>
 <script>{
