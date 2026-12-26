@@ -99,22 +99,11 @@ h1{font-size:clamp(38px,5.4vw,76px);font-weight:800}
 </div></div></section>
 
 <style>
-#telecoms{background:var(--nuit);color:#fff}#telecoms :focus-visible{outline-color:var(--peche)}
-#telecoms .deux{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.regl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:40px}.regl label{display:block;font-weight:600;margin-bottom:8px}
-#msg{font:700 26px/1.2 Archivo,sans-serif;width:100%;color:#fff;background:none;border:0;border-bottom:2px solid var(--peche);padding:8px 0;border-radius:0;min-height:48px}
-#bruit{width:100%;height:48px;margin:0;accent-color:var(--peche)}
-#onde{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,46%),1fr));gap:20px 0;margin-top:26px}#onde svg{display:block;width:100%;height:auto}
-.recu{margin-top:26px;font-size:19px;max-width:none}.recu strong{color:var(--peche);font-weight:700;overflow-wrap:anywhere}
-@media (max-width:760px){#telecoms .deux,.regl{grid-template-columns:minmax(0,1fr)}}
+#telecoms{background:var(--nuit);color:#fff;overflow:hidden}#telecoms .in{padding-bottom:clamp(28px,3vw,40px)}#telecoms p{font-size:18px}
+#signal{display:block;width:100%;height:clamp(110px,11vw,160px);margin-bottom:clamp(36px,4vw,56px)}
 </style>
-<section id="telecoms"><div class="in">
-<div class="deux"><h2>Retrouver l’information dans le bruit</h2><p>C’est le cœur des télécoms, et c’est aussi ce qui mène à la data. Un message part sous forme d’onde, le bruit l’abîme en route, et un calcul simple permet de le retrouver, même quand l’œil n’y voit plus rien. Montez le bruit pour trouver la limite.</p></div>
-<div class="regl"><div><label for="msg">Message émis</label><input id="msg" maxlength="10" value="Bologna" autocomplete="off" spellcheck="false"></div>
-<div><label for="bruit">Niveau de bruit</label><input id="bruit" type="range" min="0" max="4" step="0.1" value="0.4"></div></div>
-<p class="recu" aria-live="polite">Message reçu&nbsp;: <strong id="lu"></strong> <span id="err"></span></p>
-<div id="onde" role="img" aria-label="Signal reçu, lettre par lettre, avec les bits décodés"></div>
-</div></section>
+<section id="telecoms"><div class="in deux"><h2>Séparer le signal du bruit</h2><p>En télécoms, on apprend à faire passer une information et à la récupérer intacte malgré le bruit. La data science pose une question proche&nbsp;: trouver ce qui compte dans une masse de données imparfaites. Dans les deux cas, ce sont les maths qui font le travail.</p></div>
+<svg id="signal" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 69L2 57L4 77L6 55L8 39L10 50L12 21L14 76L16 52L18 68L20 68L22 53L24 42L26 37L28 34L30 6L32 24L34 79L36 39L38 57L40 55L42 14L44 49L46 88L48 39L50 53L52 73L54 69L56 64L58 53L60 63L62 54L64 19L66 77L68 79L70 70L72 43L74 84L76 41L78 101L80 97L82 79L84 98L86 95L88 75L90 72L92 86L94 96L96 65L98 85L100 99L102 72L104 114L106 94L108 85L110 99L112 110L114 92L116 109L118 109L120 117L122 72L124 106L126 73L128 86L130 97L132 78L134 83L136 84L138 109L140 81L142 63L144 68L146 57L148 46L150 63L152 32L154 92L156 67L158 105L160 44L162 54L164 24L166 58L168 84L170 26L172 69L174 66L176 46L178 32L180 50L182 37L184 71L186 11L188 41L190 38L192 31L194 38L196 38L198 57L200 45L202 38L204 30L206 50L208 48L210 47L212 45L214 53L216 62L218 69L220 46L222 62L224 68L226 19L228 61L230 64L232 77L234 96L236 67L238 88L240 88L242 76L244 78L246 91L248 96L250 68L252 91L254 114L256 90L258 99L260 101L262 93L264 99L266 75L268 99L270 97L272 84L274 106L276 84L278 97L280 79L282 103L284 85L286 108L288 91L290 83L292 75L294 53L296 53L298 89L300 79L302 52L304 59L306 78L308 53L310 70L312 64L314 66L316 52L318 21L320 41L322 45L324 13L326 46L328 41L330 41L332 33L334 40L336 20L338 40L340 30L342 34L344 47L346 49L348 40L350 65L352 42L354 43L356 44L358 49L360 46L362 56L364 48L366 74L368 51L370 71L372 61L374 73L376 76L378 82L380 64L382 90L384 94L386 83L388 86L390 90L392 101L394 101L396 89L398 108L400 95L402 95L404 102L406 114L408 88L410 104L412 103L414 108L416 113L418 106L420 102L422 109L424 100L426 91L428 95L430 97L432 86L434 85L436 83L438 93L440 98L442 76L444 78L446 79L448 69L450 73L452 71L454 51L456 72L458 52L460 48L462 41L464 48L466 44L468 51L470 43L472 55L474 43L476 38L478 37L480 38L482 27L484 44L486 33L488 36L490 33L492 34L494 23L496 42L498 29L500 30L502 41L504 45L506 50L508 51L510 37L512 62L514 51L516 60L518 50L520 61L522 72L524 71L526 71L528 74L530 82L532 82L534 86L536 84L538 88L540 91L542 97L544 93L546 101L548 104L550 104L552 105L554 107L556 114L558 102L560 105L562 103L564 109L566 105L568 106L570 106L572 99L574 106L576 100L578 106L580 96L582 97L584 97L586 93L588 95L590 89L592 82L594 87L596 73L598 70L600 72L602 71L604 67L606 64L608 59L610 49L612 54L614 47L616 43L618 46L620 42L622 38L624 39L626 33L628 30L630 33L632 34L634 30L636 31L638 33L640 32L642 32L644 32L646 31L648 35L650 38L652 40L654 37L656 43L658 45L660 44L662 48L664 50L666 56L668 59L670 62L672 64L674 68L676 71L678 73L680 77L682 82L684 84L686 87L688 91L690 91L692 95L694 97L696 101L698 103L700 104L702 106L704 108L706 108L708 109L710 109L712 110L714 110L716 108L718 108L720 108L722 106L724 105L726 104L728 102L730 100L732 97L734 95L736 92L738 89L740 86L742 83L744 80L746 77L748 73L750 70L752 67L754 63L756 60L758 57L760 54L762 51L764 48L766 45L768 43L770 40L772 38L774 36L776 35L778 33L780 32L782 31L784 30L786 30L788 30L790 30L792 31L794 31L796 33L798 34L800 35L802 37L804 39L806 41L808 44L810 46L812 49L814 52L816 55L818 58L820 62L822 65L824 68L826 72L828 75L830 78L832 82L834 85L836 88L838 91L840 94L842 96L844 99L846 101L848 103L850 105L852 106L854 107L856 109L858 109L860 110L862 110L864 110L866 110L868 109L870 108L872 107L874 105L876 104L878 102L880 100L882 97L884 95L886 92L888 89L890 86L892 83L894 80L896 77L898 73L900 70L902 67L904 63L906 60L908 57L910 54L912 51L914 48L916 45L918 43L920 40L922 38L924 36L926 35L928 33L930 32L932 31L934 30L936 30L938 30L940 30L942 31L944 31L946 33L948 34L950 35L952 37L954 39L956 41L958 44L960 46L962 49L964 52L966 55L968 58L970 62L972 65L974 68L976 72L978 75L980 78L982 82L984 85L986 88L988 91L990 94L992 96L994 99L996 101L998 103L1000 105L1002 106L1004 107L1006 109L1008 109L1010 110L1012 110L1014 110L1016 110L1018 109L1020 108L1022 107L1024 105L1026 104L1028 102L1030 100L1032 97L1034 95L1036 92L1038 89L1040 86L1042 83L1044 80L1046 77L1048 73L1050 70L1052 67L1054 63L1056 60L1058 57L1060 54L1062 51L1064 48L1066 45L1068 43L1070 40L1072 38L1074 36L1076 35L1078 33L1080 32L1082 31L1084 30L1086 30L1088 30L1090 30L1092 31L1094 31L1096 33L1098 34L1100 35L1102 37L1104 39L1106 41L1108 44L1110 46L1112 49L1114 52L1116 55L1118 58L1120 62L1122 65L1124 68L1126 72L1128 75L1130 78L1132 82L1134 85L1136 88L1138 91L1140 94L1142 96L1144 99L1146 101L1148 103L1150 105L1152 106L1154 107L1156 109L1158 109L1160 110L1162 110L1164 110L1166 110L1168 109L1170 108L1172 107L1174 105L1176 104L1178 102L1180 100L1182 97L1184 95L1186 92L1188 89L1190 86L1192 83L1194 80L1196 77L1198 73L1200 70" fill="none" stroke="#86a9ff" stroke-width="3" stroke-linejoin="round"/></svg></section>
 
 <style>
 #bologne{position:relative;background:var(--peche);overflow:hidden}
@@ -163,22 +152,8 @@ h1{font-size:clamp(38px,5.4vw,76px);font-weight:800}
 <p class="cred">Images sans restriction de droits connue, issues de <a href="https://commons.wikimedia.org">Wikimedia Commons</a> et détourées&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Fuchsstadt.jpg">antenne</a>, <a href="https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg">chaussure</a>, <a href="https://commons.wikimedia.org/wiki/File:Pool_Goggles_(Unsplash).jpg">masque</a>, <a href="https://commons.wikimedia.org/wiki/File:Manarola,_Italy_(Unsplash_DNE9iZ1Kqzk).jpg">Manarola</a>, <a href="https://commons.wikimedia.org/wiki/File:DualSense_Edge_Controller.jpg">manette</a>, <a href="https://commons.wikimedia.org/wiki/File:Gym-dynamic-premium.png">haltère</a>.</p>
 </div></footer>
 <script>{
-// Modulation BPSK : un bit = une période de sinus, en phase (1) ou en opposition (0).
-// On ajoute un bruit gaussien, puis le récepteur compare chaque période au sinus de référence.
-const $=i=>document.getElementById(i),N=20,L=30,ref=Array.from({length:N},(_,i)=>Math.sin(2*Math.PI*(i+.5)/N));
-let g=7;const alea=()=>{g=(g*16807)%2147483647;return g/2147483647};
-const bruit=Array.from({length:40*8*N},()=>Math.sqrt(-2*Math.log(alea()))*Math.cos(2*Math.PI*alea()));// tirage fixe
-const el=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
-const draw=()=>{const sig=+$('bruit').value,oct=[...new TextEncoder().encode($('msg').value)],recu=[];let faux=0;const A=44/(1+sig*.9);
- $('onde').replaceChildren(...oct.map((v,o)=>{const s=el('svg',{viewBox:'0 0 240 150'});let d='',r=0;s.append(el('path',{d:'M.5 4V146',stroke:'#ffffff30'}));
-  for(let b=0;b<8;b++){const bit=v>>(7-b)&1;let c=0;
-   for(let i=0;i<N;i++){const y=(bit?1:-1)*ref[i]+sig*bruit[(o*8+b)*N+i];c+=y*ref[i];d+=(d?'L':'M')+(b*L+(i+.5)*L/N).toFixed(1)+' '+(96-Math.max(-52,Math.min(52,y*A))).toFixed(1)}
-   const lu=c>0?1:0;r=r<<1|lu;const ko=lu!==bit;faux+=ko;if(ko)s.append(el('rect',{x:b*L+5,y:8,width:20,height:24,fill:'#cc4422'}));
-   s.append(el('text',{x:b*L+L/2,y:26,fill:'#fff','font-size':16,'text-anchor':'middle','font-weight':ko?750:450},lu))}
-  recu.push(r);s.append(el('path',{d,fill:'none',stroke:'#86a9ff','stroke-width':2.2,'stroke-linejoin':'round'}));return s}));
- $('lu').textContent=oct.length?new TextDecoder().decode(new Uint8Array(recu)).replace(/[\u0000-\u001f\u007f\ufffd]/g,'?'):'(rien à émettre)';
- $('err').textContent=oct.length?`(${faux} erreur${faux>1?'s':''} sur ${oct.length*8} bits)`:''};
-$('msg').addEventListener('input',draw);$('bruit').addEventListener('input',draw);draw();
+const $=i=>document.getElementById(i);
+const el=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);return e};
 // menu plein écran
 const R=document.documentElement,bo=$('ouvrir'),me=$('menu');
 const menu=o=>{const sb=innerWidth-R.clientWidth;R.classList.toggle('ouvert',o);bo.setAttribute('aria-expanded',o);bo.firstElementChild.textContent=o?'Fermer':'Menu';
