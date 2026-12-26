@@ -52,7 +52,8 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 
 <style>
 .profil{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
-.photo{aspect-ratio:4/5;background:var(--peche);display:flex;align-items:flex-end;overflow:hidden}
+.photo img{height:100%;object-fit:cover;object-position:top}.photo{aspect-ratio:4/5;background:var(--peche);display:flex;align-items:flex-end;overflow:hidden}
+#bascule{font:600 16px/1.3 Archivo,sans-serif;color:var(--encre);background:none;border:0;border-bottom:2px solid var(--brique);padding:12px 0 6px;min-height:44px;cursor:pointer}
 .profil h2+p{margin-top:22px;font-size:19px}
 .etapes{list-style:none;margin:44px 0 0;padding:0}
 .etapes li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:2px solid var(--encre)}
@@ -60,13 +61,16 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 @media (max-width:760px){.profil{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px;width:100%}.etapes li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="profil"><div class="in profil">
-<div class="photo"><img src="simeon.webp" alt="Portrait de Siméon Rescoussier"></div>
+<div><div class="photo"><img id="portrait" src="simeon-sourire.webp" alt="Portrait de Siméon Rescoussier, souriant"></div>
+<button id="bascule" type="button">Voir la version photo d’identité</button></div>
 <div><h2>Les maths d’abord</h2>
 <p>J’adore les maths&nbsp;: un problème bien posé, une démonstration qui tient debout, et le plaisir discret de poser le stylo à la fin. Cette exigence déborde sur tout le reste, y compris sur des terrains où personne ne met de note.</p>
 <ol class="etapes">
-<li><b>Avant l’N7</b><div><h3>Classe préparatoire à Orléans</h3><p>Lycée Pothier.</p></div></li>
-<li><b>Aujourd’hui</b><div><h3>ENSEEIHT, Toulouse</h3><p>Sciences du Numérique, en télécoms.</p></div></li>
+<li><b>2022</b><div><h3>Bac maths et physique-chimie</h3><p>Lycée Claude de France, Romorantin-Lanthenay.</p></div></li>
+<li><b>Ensuite</b><div><h3>Classe préparatoire à Orléans</h3><p>Lycée Pothier.</p></div></li>
+<li><b>Depuis 2025</b><div><h3>ENSEEIHT, Toulouse</h3><p>Sciences du Numérique, en télécoms.</p></div></li>
 <li><b>Semestre prochain</b><div><h3>Université de Bologne</h3><p>Le semestre à l’étranger, côté maths.</p></div></li>
+<li><b>Objectif</b><div><h3>Data scientist</h3><p>Aider les entreprises à décider sur des données fiables plutôt qu’au doigt mouillé.</p></div></li>
 </ol></div></div></section>
 
 <style>
@@ -96,12 +100,18 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 .demo{margin-top:44px}.demo label{display:block;font-weight:600;margin-bottom:8px}
 .demo input{font:820 clamp(24px,3.4vw,40px)/1.1 Archivo,sans-serif;font-stretch:118%;width:100%;max-width:560px;color:#fff;background:none;border:0;border-bottom:3px solid var(--peche);padding:8px 0;border-radius:0}
 #onde{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,46%),1fr));gap:22px 0;margin-top:28px}#onde svg{display:block;width:100%;height:auto}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:28px 40px;margin-top:56px}.themes p{margin-top:8px;color:#d3defa}
 @media (max-width:760px){.haut{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="telecoms"><div class="in">
 <div class="haut"><h2>Les télécoms</h2><p>Faire voyager une information sans la perdre en route. Sous le capot, ce sont surtout des maths, ce qui explique bien des choses. Tapez un mot, voici ce que l’antenne enverrait.</p></div>
 <div class="demo"><label for="msg">Message à émettre</label><input id="msg" maxlength="12" value="Ciao" autocomplete="off" spellcheck="false">
 <div id="onde" role="img" aria-label="Signal correspondant au message, lettre par lettre"></div></div>
+<div class="themes">
+<div><h3>Code</h3><p>Python et Ada. L’un pardonne beaucoup, l’autre rien du tout.</p></div>
+<div><h3>Langues</h3><p>Français, anglais (B2), espagnol débutant.</p></div>
+<div><h3>Voyages</h3><p>Plusieurs pays d’Europe et le Canada, avant Bologne.</p></div>
+<div><h3>Montage vidéo</h3><p>Les bases, dont la plus importante&nbsp;: savoir couper.</p></div></div>
 </div></section>
 
 <style>
@@ -119,12 +129,13 @@ h1{font-size:clamp(40px,5.7vw,92px)}
 <img src="img/manarola.webp" alt="Village coloré de Manarola, dans les Cinque Terre, au-dessus de la mer"></section>
 
 <style>.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,6vw,88px)}.eng p+p{margin-top:16px}@media (max-width:760px){.eng{grid-template-columns:minmax(0,1fr)}}</style>
-<section id="engagement"><div class="in eng"><h2>Engagement civique&nbsp;: passer côté bénévoles</h2><div>
-<p>Sur un marathon, les bénévoles du ravitaillement font une bonne partie du travail, sourire compris. L’idée est de passer de leur côté de la table, sur une course solidaire, pour distribuer à mon tour gobelets et encouragements.</p></div></div></section>
+<section id="engagement"><div class="in eng"><h2>Engagement civique&nbsp;: encadrer, animer, aider</h2><div>
+<p>En 2020 puis en 2021, animateur en centre aéré au CMLJS&nbsp;: imaginer des activités ludiques et éducatives, encadrer un groupe d’enfants, et rester calme quand tout le monde parle en même temps. Une excellente préparation aux projets de groupe.</p>
+<p>Prochaine étape&nbsp;: passer du côté des bénévoles sur une course solidaire, pour distribuer à mon tour gobelets et encouragements.</p></div></div></section>
 
 <style>#contact{background:var(--encre);color:#fff}#contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px 40px;margin:36px 0 0}dt{font-weight:650}dd{margin:6px 0 0}.cred{margin-top:64px;font-size:14px;color:#b7c4e6;max-width:90ch}</style>
 <footer id="contact"><div class="in"><h2>Me contacter</h2>
-<dl><div><dt>E-mail</dt><dd><a href="mailto:simeon.rescoussier@yahoo.com">simeon.rescoussier@yahoo.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://fr.linkedin.com/in/sim%C3%A9on-rescoussier-3710a3387">Siméon Rescoussier</a></dd></div></dl>
+<dl><div><dt>E-mail</dt><dd><a href="mailto:simeon.rescoussier@yahoo.com">simeon.rescoussier@yahoo.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://fr.linkedin.com/in/sim%C3%A9on-rescoussier-3710a3387">Siméon Rescoussier</a></dd></div><div><dt>CV</dt><dd><a href="cv-simeon-rescoussier-fr.pdf">En français (PDF)</a><br><a href="cv-simeon-rescoussier-en.pdf">En anglais (PDF)</a></dd></div></dl>
 <p class="cred">Images sans restriction de droits connue, issues de <a href="https://commons.wikimedia.org">Wikimedia Commons</a> et détourées&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Fuchsstadt.jpg">antenne</a>, <a href="https://commons.wikimedia.org/wiki/File:Asics_Gel-1130.jpg">chaussure</a>, <a href="https://commons.wikimedia.org/wiki/File:Pool_Goggles_(Unsplash).jpg">masque</a>, <a href="https://commons.wikimedia.org/wiki/File:Manarola,_Italy_(Unsplash_DNE9iZ1Kqzk).jpg">Manarola</a>, <a href="https://commons.wikimedia.org/wiki/File:DualSense_Edge_Controller.jpg">manette</a>, <a href="https://commons.wikimedia.org/wiki/File:Gym-dynamic-premium.png">haltère</a>.</p>
 </div></footer>
 <script>{
@@ -138,6 +149,8 @@ const tuile=(nom,v)=>{const g=el('svg',{viewBox:'0 0 240 166'});let d='';
  g.append(el('path',{d,fill:'none',stroke:'#86a9ff','stroke-width':4,'stroke-linejoin':'round'}));return g};
 const draw=()=>{const enc=new TextEncoder();zone.replaceChildren(...[...(msg.value||' ')].flatMap(c=>[...enc.encode(c)].map((v,i)=>tuile(i?'':c===' '?'espace':c,v))))};
 msg.addEventListener('input',draw);draw();
+const im=document.getElementById('portrait'),bt=document.getElementById('bascule');let serieux=false;
+bt.addEventListener('click',()=>{serieux=!serieux;im.src=serieux?'simeon.webp':'simeon-sourire.webp';im.alt=serieux?'Photo d’identité de Siméon Rescoussier, sérieux':'Portrait de Siméon Rescoussier, souriant';bt.textContent=serieux?'Revenir au sourire':'Voir la version photo d’identité'});
 const b=document.getElementById('blocs'),W=32,H=9,h=[5,5,6,6,7,7,6,5,5,4,4,3,3,3,4,4,3,3,2,2,3,3,4,4,5,5,4,4,5,6,6,5];
 b.setAttribute('viewBox',`0 0 ${W} ${H}`);
 h.forEach((n,x)=>{for(let y=0;y<n;y++){const top=y===n-1,k=(x*7+y*13)%3,c=top?['#4fa37a','#45966e','#5aae85'][k]:y>n-4?['#a5583a','#984e32','#b06344'][k]:['#5f6f9c','#55648f','#6a7aa8'][k];
